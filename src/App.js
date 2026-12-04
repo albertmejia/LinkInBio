@@ -23,6 +23,10 @@ function RouteChangeTracker() {
         page_path: location.pathname + location.search,
       });
     }
+
+    if (typeof window !== "undefined" && typeof window.fbq === "function") {
+      window.fbq("track", "PageView");
+    }
   }, [location]);
 
   return null;
