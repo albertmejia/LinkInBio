@@ -8,6 +8,18 @@ const Downloads = lazy(() => import("./pages/Downloads"));
 const DownloadDetail = lazy(() => import("./pages/DownloadDetail"));
 const Mixes = lazy(() => import("./pages/Mixes"));
 
+function FreeformRedirect() {
+  useEffect(() => {
+    const redirectTimeout = window.setTimeout(() => {
+      window.location.replace("https://release.landr.com/059442223164");
+    }, 1000);
+
+    return () => window.clearTimeout(redirectTimeout);
+  }, []);
+
+  return <p role="status">Loading streaming links...</p>;
+}
+
 function RouteChangeTracker() {
   const location = useLocation();
   const isFirstRender = useRef(true);
@@ -46,6 +58,7 @@ function App() {
                 <Route path="/downloads" element={<Downloads />} />
                 <Route path="/downloads/:slug" element={<DownloadDetail />} />
                 <Route path="/mixes" element={<Mixes />} />
+                <Route path="/freeform" element={<FreeformRedirect />} />
                 <Route path="/free-downloads" element={<Navigate to="/downloads" replace />} />
               </Routes>
             </Suspense>

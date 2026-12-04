@@ -24,6 +24,14 @@ test('places the Downloads link under Music', () => {
   expect(downloadsLink.group).toBe('Music');
 });
 
+test('shows a redirect status on the freeform route', async () => {
+  window.history.pushState({}, '', '/freeform');
+
+  render(<App />);
+
+  expect(await screen.findByRole('status')).toHaveTextContent('Loading streaming links...');
+});
+
 test('shows SoundCloud mixes from newest to oldest', async () => {
   window.history.pushState({}, '', '/mixes');
 
