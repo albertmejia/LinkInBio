@@ -39,19 +39,23 @@ test('shows SoundCloud mixes from newest to oldest', async () => {
 
   expect(container.querySelector('.App')).toHaveStyle({ width: '100%' });
   const players = await screen.findAllByTitle(/SoundCloud player/);
-  expect(players).toHaveLength(2);
+  expect(players).toHaveLength(3);
   expect(players[0]).toHaveAttribute('height', '300');
   expect(players[0]).toHaveAttribute('width', '100%');
   expect(players[0].parentElement.className).toContain('mixPreviewWrapper');
   expect(players[0]).toHaveAttribute(
     'title',
-    'open tabs [002] - house/ukg + groove adjacent SoundCloud player'
+    'open tabs [003] - house/deep house/edits + groove adjacent SoundCloud player'
   );
   expect(players[1]).toHaveAttribute(
+    'title',
+    'open tabs [002] - house/ukg + groove adjacent SoundCloud player'
+  );
+  expect(players[2]).toHaveAttribute(
     'title',
     "open tabs [001] - 80's funk/r&b + groove adjacent SoundCloud player"
   );
   expect(
-    screen.getByRole('link', { name: 'open tabs [002] - house/ukg + groove adjacent' })
-  ).toHaveAttribute('href', 'https://soundcloud.com/summers-over/open-tabs-002-house-ukg-groove');
+    screen.getByRole('link', { name: 'open tabs [003] - house/deep house/edits + groove adjacent' })
+  ).toHaveAttribute('href', 'https://soundcloud.com/summers-over/open-tabs-003');
 });
