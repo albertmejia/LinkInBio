@@ -33,6 +33,11 @@ test('shows the mailing list form', async () => {
   expect(screen.getByRole('textbox', { name: 'Email Address' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Subscribe' })).toBeInTheDocument();
   expect(screen.getByText(/Join the list for new music, mixes, and occasional updates/)).toBeInTheDocument();
+  const formOptions = JSON.parse(screen.getByRole('button', { name: 'Subscribe' }).closest('form').dataset.options);
+  expect(formOptions.settings.after_subscribe).toEqual({
+    action: 'redirect',
+    redirect_url: 'https://summers-over.com/confirm-email',
+  });
 });
 
 test('shows the email confirmation message', async () => {

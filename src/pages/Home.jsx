@@ -82,6 +82,15 @@ function Home() {
             data-uid="cf970fa2cb"
             data-format="inline"
             data-version="5"
+            data-options={JSON.stringify({
+              settings: {
+                after_subscribe: {
+                  action: "redirect",
+                  redirect_url: "https://summers-over.com/confirm-email",
+                },
+              },
+              version: "5",
+            })}
           >
             <div className={HomeCSS.mailingListFields}>
               <input
