@@ -24,6 +24,31 @@ test('places the Downloads link under Music', () => {
   expect(downloadsLink.group).toBe('Music');
 });
 
+test('shows the mailing list form', async () => {
+  window.history.pushState({}, '', '/');
+
+  render(<App />);
+
+  expect(await screen.findByRole('region', { name: 'Mailing list' })).toBeInTheDocument();
+  expect(screen.getByRole('textbox', { name: 'Email Address' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Subscribe' })).toBeInTheDocument();
+  expect(screen.getByText(/Join the list for new music, mixes, and occasional updates/)).toBeInTheDocument();
+});
+
+test('shows the email confirmation message', async () => {
+  window.history.pushState({}, '', '/confirm-email');
+
+  render(<App />);
+
+  expect(
+    await screen.findByText('🤝 check your email to confirm your subscription.')
+  ).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: '← Get me out of here. (back 🏠)' })).toHaveAttribute(
+    'href',
+    '/'
+  );
+});
+
 test('shows a redirect status on the freeform route', async () => {
   window.history.pushState({}, '', '/freeform');
 

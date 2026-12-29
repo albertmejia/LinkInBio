@@ -71,6 +71,46 @@ function Home() {
           ));
         })()}
       </div>
+      <section className={HomeCSS.mailingList} aria-label="Mailing list">
+        <div className={HomeCSS.mailingListLabel}>Mail</div>
+        <div>
+          <form
+            action="https://app.kit.com/forms/10402891/subscriptions"
+            className="seva-form formkit-form"
+            method="post"
+            data-sv-form="10402891"
+            data-uid="cf970fa2cb"
+            data-format="inline"
+            data-version="5"
+          >
+            <div className={HomeCSS.mailingListFields}>
+              <input
+                className={HomeCSS.mailingListInput}
+                name="email_address"
+                aria-label="Email Address"
+                placeholder="Email Address"
+                required
+                type="email"
+              />
+              <button className={HomeCSS.mailingListSubmit} type="submit">
+                <span>Subscribe</span>
+              </button>
+            </div>
+          </form>
+          <p className={HomeCSS.mailingListDescription}>
+            Join the list for new music, mixes, and occasional updates from summers over.
+            No spam, just a direct line to stay connected beyond the algorithm.
+          </p>
+          <a
+            className={HomeCSS.mailingListPoweredBy}
+            href="https://kit.com/features/forms?utm_campaign=poweredby&utm_content=form&utm_medium=referral&utm_source=dynamic"
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+          >
+            Built with Kit
+          </a>
+        </div>
+      </section>
     </main>
   );
 }
