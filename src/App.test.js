@@ -95,6 +95,18 @@ test('shows the email confirmation message', async () => {
   );
 });
 
+test('shows the confirmed message and home link', async () => {
+  window.history.pushState({}, '', '/confirmed');
+
+  render(<App />);
+
+  expect(await screen.findByText('Thanks for confirming.')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: '← Get me out of here. (back 🏠)' })).toHaveAttribute(
+    'href',
+    '/'
+  );
+});
+
 test('shows a redirect status on the freeform route', async () => {
   window.history.pushState({}, '', '/freeform');
 
