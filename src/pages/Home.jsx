@@ -129,8 +129,8 @@ function Home() {
             </div>
           </form>
           <p className={HomeCSS.mailingListDescription}>
-            Join the list for new music, mixes, and occasional updates from summers over.
-            No spam, just a direct line to stay connected beyond the algorithm.
+            Join the list for new music, mixes, and occasional updates. No spam, just a
+            direct line to stay connected beyond the algorithm.
           </p>
           <a
             className={HomeCSS.mailingListPoweredBy}
