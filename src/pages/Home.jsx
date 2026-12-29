@@ -1,8 +1,24 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { linksData, styleData } from "../linksData";
 import HomeCSS from "../css/Home.module.css";
 
 function Home() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleKitSubscriptionComplete = (event) => {
+      if (event.detail?.uid === "cf970fa2cb") {
+        navigate("/confirm-email");
+      }
+    };
+
+    document.addEventListener("ckjs:submission:complete", handleKitSubscriptionComplete);
+    return () => {
+      document.removeEventListener("ckjs:submission:complete", handleKitSubscriptionComplete);
+    };
+  }, [navigate]);
+
   const trackLinkClick = (item) => {
     if (typeof window !== "undefined" && typeof window.gtag === "function") {
       window.gtag("event", "home_link_click", {
@@ -85,8 +101,8 @@ function Home() {
             data-options={JSON.stringify({
               settings: {
                 after_subscribe: {
-                  action: "redirect",
-                  redirect_url: "https://summers-over.com/confirm-email",
+                  action: "message",
+                  success_message: "🤝 check your email to confirm your subscription.",
                 },
               },
               version: "5",

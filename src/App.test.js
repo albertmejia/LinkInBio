@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 jest.mock('./utility/ResolveProfileImagePath', () => ({
   resolveProfileImagePath: jest.fn((imagePath) => imagePath),
@@ -31,13 +31,25 @@ test('shows the mailing list form', async () => {
 
   expect(await screen.findByRole('region', { name: 'Mailing list' })).toBeInTheDocument();
   expect(screen.getByRole('textbox', { name: 'Email Address' })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Subscribe' })).toBeInTheDocument();
+  const subscribeButton = screen.getByRole('button', { name: 'Subscribe' });
   expect(screen.getByText(/Join the list for new music, mixes, and occasional updates/)).toBeInTheDocument();
-  const formOptions = JSON.parse(screen.getByRole('button', { name: 'Subscribe' }).closest('form').dataset.options);
+  const form = subscribeButton.closest('form');
+  const formOptions = JSON.parse(form.dataset.options);
   expect(formOptions.settings.after_subscribe).toEqual({
-    action: 'redirect',
-    redirect_url: 'https://summers-over.com/confirm-email',
+    action: 'message',
+    success_message: '🤝 check your email to confirm your subscription.',
   });
+
+  fireEvent(
+    form,
+    new window.CustomEvent('ckjs:submission:complete', {
+      bubbles: true,
+      detail: { uid: 'cf970fa2cb' },
+    })
+  );
+  expect(
+    await screen.findByText('🤝 check your email to confirm your subscription.')
+  ).toBeInTheDocument();
 });
 
 test('shows the email confirmation message', async () => {
