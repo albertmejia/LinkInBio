@@ -47,7 +47,13 @@ test('shows the mailing list form', async () => {
   expect(formOptions.settings.after_subscribe).toEqual({
     action: 'message',
     success_message: '🤝 check your email to confirm your subscription.',
+    redirect_url: '',
   });
+  expect(formOptions.settings.recaptcha.enabled).toBe(true);
+  expect(form.querySelector('[data-element="errors"]')).toBeInTheDocument();
+  expect(form.querySelector('[data-element="fields"] .formkit-input')).toBeInTheDocument();
+  expect(form.querySelector(".formkit-field")).toBeInTheDocument();
+  expect(subscribeButton).toHaveAttribute('data-element', 'submit');
 
   fireEvent(
     form,

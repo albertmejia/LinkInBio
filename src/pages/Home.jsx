@@ -104,26 +104,87 @@ function Home() {
             data-uid="cf970fa2cb"
             data-format="inline"
             data-version="5"
+            min-width="400 500 600 700 800"
             data-options={JSON.stringify({
               settings: {
                 after_subscribe: {
                   action: "message",
                   success_message: "🤝 check your email to confirm your subscription.",
+                  redirect_url: "",
+                },
+                analytics: {
+                  google: null,
+                  fathom: null,
+                  facebook: null,
+                  segment: null,
+                  pinterest: null,
+                  sparkloop: null,
+                  googletagmanager: null,
+                },
+                modal: {
+                  trigger: "timer",
+                  scroll_percentage: null,
+                  timer: 5,
+                  devices: "all",
+                  show_once_every: 15,
+                },
+                powered_by: {
+                  show: true,
+                  url: "https://kit.com/features/forms?utm_campaign=poweredby&utm_content=form&utm_medium=referral&utm_source=dynamic",
+                },
+                recaptcha: {
+                  enabled: true,
+                },
+                return_visitor: {
+                  action: "show",
+                  custom_content: "",
+                },
+                slide_in: {
+                  display_in: "bottom_right",
+                  trigger: "timer",
+                  scroll_percentage: null,
+                  timer: 5,
+                  devices: "all",
+                  show_once_every: 15,
+                },
+                sticky_bar: {
+                  display_in: "top",
+                  trigger: "timer",
+                  scroll_percentage: null,
+                  timer: 5,
+                  devices: "all",
+                  show_once_every: 15,
                 },
               },
               version: "5",
             })}
           >
-            <div className={HomeCSS.mailingListFields}>
-              <input
-                className={HomeCSS.mailingListInput}
-                name="email_address"
-                aria-label="Email Address"
-                placeholder="Email Address"
-                required
-                type="email"
-              />
-              <button className={HomeCSS.mailingListSubmit} type="submit">
+            <ul
+              className={HomeCSS.mailingListErrors}
+              data-element="errors"
+              data-group="alert"
+              aria-live="polite"
+            />
+            <div
+              data-element="fields"
+              data-stacked="false"
+              className={`seva-fields formkit-fields ${HomeCSS.mailingListFields}`}
+            >
+              <div className={`formkit-field ${HomeCSS.mailingListField}`}>
+                <input
+                  className={`${HomeCSS.mailingListInput} formkit-input`}
+                  name="email_address"
+                  aria-label="Email Address"
+                  placeholder="Email Address"
+                  required
+                  type="email"
+                />
+              </div>
+              <button
+                className={`${HomeCSS.mailingListSubmit} formkit-submit`}
+                data-element="submit"
+                type="submit"
+              >
                 <span>Subscribe</span>
               </button>
             </div>
