@@ -33,6 +33,11 @@ test('shows the mailing list form', async () => {
   expect(screen.getByRole('textbox', { name: 'Email Address' })).toBeInTheDocument();
   const subscribeButton = screen.getByRole('button', { name: 'Subscribe' });
   expect(screen.getByText(/Join the list for new music, mixes, and occasional updates/)).toBeInTheDocument();
+  await waitFor(() => {
+    expect(
+      document.querySelector('script[src="https://f.convertkit.com/ckjs/ck.5.js"]')
+    ).toBeInTheDocument();
+  });
   const form = subscribeButton.closest('form');
   const formOptions = JSON.parse(form.dataset.options);
   expect(formOptions.settings.after_subscribe).toEqual({

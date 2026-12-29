@@ -14,8 +14,14 @@ function Home() {
     };
 
     document.addEventListener("ckjs:submission:complete", handleKitSubscriptionComplete);
+    const kitScript = document.createElement("script");
+    kitScript.src = "https://f.convertkit.com/ckjs/ck.5.js";
+    kitScript.async = true;
+    document.head.appendChild(kitScript);
+
     return () => {
       document.removeEventListener("ckjs:submission:complete", handleKitSubscriptionComplete);
+      kitScript.remove();
     };
   }, [navigate]);
 
