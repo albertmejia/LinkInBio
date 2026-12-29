@@ -8,6 +8,7 @@ const Downloads = lazy(() => import("./pages/Downloads"));
 const DownloadDetail = lazy(() => import("./pages/DownloadDetail"));
 const Mixes = lazy(() => import("./pages/Mixes"));
 const ConfirmEmail = lazy(() => import("./pages/ConfirmEmail"));
+const Updates = lazy(() => import("./pages/Updates"));
 
 function FreeformRedirect() {
   useEffect(() => {
@@ -60,6 +61,7 @@ function App() {
                 <Route path="/downloads/:slug" element={<DownloadDetail />} />
                 <Route path="/mixes" element={<Mixes />} />
                 <Route path="/confirm-email" element={<ConfirmEmail />} />
+                <Route path="/updates" element={<Updates />} />
                 <Route path="/freeform" element={<FreeformRedirect />} />
                 <Route path="/free-downloads" element={<Navigate to="/downloads" replace />} />
               </Routes>

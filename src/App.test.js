@@ -67,6 +67,20 @@ test('shows the mailing list form', async () => {
   ).toBeInTheDocument();
 });
 
+test('shows the mailing list form on the updates page', async () => {
+  window.history.pushState({}, '', '/updates');
+
+  render(<App />);
+
+  expect(await screen.findByRole('region', { name: 'Mailing list' })).toBeInTheDocument();
+  expect(screen.getByRole('textbox', { name: 'Email Address' })).toBeInTheDocument();
+  expect(
+    screen.getByText(
+      'Join the list for new music, mixes, and occasional updates. No spam, just a direct line to stay connected beyond the algorithm.'
+    )
+  ).toBeInTheDocument();
+});
+
 test('shows the email confirmation message', async () => {
   window.history.pushState({}, '', '/confirm-email');
 
